@@ -1,0 +1,16 @@
+# AWS IoT certificates and keys: NEVER commit these
+certs/*
+!certs/.gitkeep
+*.pem
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local sample data and build output
+seed_data/
+*.zip

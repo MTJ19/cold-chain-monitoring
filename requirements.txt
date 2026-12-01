@@ -1,0 +1,5 @@
+awsiotsdk
+boto3
+pandas
+streamlit
+pytest

@@ -29,26 +29,10 @@ The new idea compared with a plain threshold alarm is the **predictive** RISK al
 
 ## 2. Architecture
 
-```
- Sensor simulator (laptop)
-        |  MQTT over TLS, X.509 device certificate
-        v
- AWS IoT Core  --  topic: coldchain/<shipment_id>/telemetry
-        |
-   IoT Rule:  SELECT * FROM 'coldchain/+/telemetry'
-        |
-        +--------------------+
-        |                    |
-        v                    v
-  Lambda function      S3 bucket (archive)
-  coldchain-spoilage   raw/<shipment_id>/<time>.json
-        |                    |
-        +--> DynamoDB        +--> Athena (SQL over the archive)
-        |    ColdChainReadings        |
-        |    ColdChainState           v
-        |                       Streamlit dashboard
-        +--> SNS topic coldchain-alerts --> email to the operator
-```
+![Frostline architecture showing MQTT ingestion, Lambda processing, DynamoDB state, SNS email alerts, S3 history, Athena queries and the local frontend](docs/images/architecture.svg)
+
+The IoT Rule routes each reading to Lambda for evaluation and to S3 for archiving. Lambda stores readings and shipment state in DynamoDB and publishes alerts through SNS. The Frostline frontend uses a local Python API to read current state, query history through Athena and start simulator runs.
+
 
 **Message format.** Topic: `coldchain/<shipment_id>/telemetry`. Payload:
 

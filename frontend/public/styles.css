@@ -28,3 +28,8 @@
 .sidebar{border-right:1px solid var(--line)}.button.primary{background:#d8f2fc;color:#10232a}.button.secondary,select,input,.search-field input,.panel-heading select{color:var(--ink);background:#191d22;border-color:var(--line)}
 .stats-grid,.about-hero{background:#16191d}.panel,.stat{border-color:var(--line)}.chart-area svg text{fill:#b7c1ca}.badge.ok{color:#95e5c2;background:#18362d}.badge.risk{color:#f4cb89;background:#382e1e}.badge.breach,.error-banner{color:#ffb4a9;background:#392525}
 .about-hero p,.architecture p,.sim-notice p,.health-note p,.panel-foot,th,.filter-bar label,.stat>span{color:var(--muted)}.donut-label{background:#16191d;color:var(--ink)}.shipment-link,.text-link{color:var(--teal)}
+
+.brand{font-size:28px;letter-spacing:-1.1px;gap:10px}
+.brand img{width:40px;height:40px;flex-shrink:0}
+@media(min-width:701px) and (max-width:900px){.brand{font-size:0}.brand img{width:36px;height:36px}}
+@media(max-width:700px){.brand{font-size:25px;gap:9px}.brand img{width:36px;height:36px}}

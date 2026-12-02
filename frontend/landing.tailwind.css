@@ -13,3 +13,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:#000;color:#
   line-height: 1.5;
   max-width: 56ch;
 }
+
+.site-brand{font-size:1.75rem;letter-spacing:-.055em;line-height:1}
+.site-brand img{width:42px;height:42px;flex-shrink:0}
+@media(max-width:640px){.site-brand{font-size:1.5rem}.site-brand img{width:36px;height:36px}}

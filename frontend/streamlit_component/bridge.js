@@ -38,15 +38,10 @@ parent.postMessage({isStreamlitMessage:true,type:'streamlit:componentReady',apiV
 parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',height:window.innerHeight||900},'*');
 
 
-// Keep the component height aligned with the visible page after navigation and data updates.
-let resizeFrame;
-const resize = () => {
-  cancelAnimationFrame(resizeFrame);
-  resizeFrame = requestAnimationFrame(() => {
-    const height = Math.max(800, document.documentElement.scrollHeight, document.body.scrollHeight);
-    parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',height},'*');
-  });
-};
-new ResizeObserver(resize).observe(document.body);
-addEventListener('hashchange',resize);
-resize();
+// Scroll inside the application frame so fixed navigation and viewport units remain stable.
+addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = 'html{height:100%;overflow-y:auto!important;overflow-x:hidden}body{min-height:100%;overflow:visible!important}';
+  document.head.appendChild(style);
+});
+parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',height:900},'*');

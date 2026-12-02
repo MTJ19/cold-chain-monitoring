@@ -12,7 +12,9 @@ st.set_page_config(page_title="Frostline", page_icon="❄️", layout="wide")
 st.markdown("""<style>
 [data-testid="stHeader"],[data-testid="stToolbar"]{display:none}
 .block-container{padding:0;max-width:100%}
-iframe{display:block;width:100%;min-height:100vh;border:0}
+iframe{display:block;width:100%;height:100dvh!important;border:0}
+[data-testid="stMain"]{overflow:hidden}
+.block-container{height:100dvh;overflow:hidden}
 [data-testid="stAppViewContainer"]{background:#090a0c}
 </style>""", unsafe_allow_html=True)
 

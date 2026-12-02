@@ -40,6 +40,7 @@ parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',heig
 
 // Scroll inside the application frame so fixed navigation and viewport units remain stable.
 addEventListener('DOMContentLoaded', () => {
+  if (window.frameElement) window.frameElement.setAttribute('scrolling', 'yes');
   const style = document.createElement('style');
   style.textContent = 'html{height:100%;overflow-y:auto!important;overflow-x:hidden}body{min-height:100%;overflow:visible!important}';
   document.head.appendChild(style);

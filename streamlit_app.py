@@ -19,6 +19,16 @@ iframe{display:block;width:100%;height:100vh;border:0}
 
 @st.cache_resource
 def backend():
+    # Device material is supplied by the hosting secret store, never by Git.
+    names = {"DEVICE_CERT": "device.pem.crt", "DEVICE_KEY": "private.pem.key",
+             "DEVICE_CA": "AmazonRootCA1.pem"}
+    for secret, filename in names.items():
+        value = st.secrets.get(secret)
+        if value:
+            destination = ROOT / "certs" / filename
+            destination.parent.mkdir(exist_ok=True)
+            destination.write_text(value)
+            destination.chmod(0o600)
     spec = importlib.util.spec_from_file_location("frostline_backend", ROOT / "frontend/server.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
